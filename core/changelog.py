@@ -9,6 +9,14 @@ on a "Welcome to CloudOS V. x" screen.
 """
 
 CHANGELOG = {
+    "1.4": {
+            "date": "2026-12-18",
+            "title": "True Update",
+            "notes": [
+                "Updates are now performed via our Github!",
+                "Fixed battery indicator",
+            ],
+        },
     "1.3": {
         "date": "2026-12-17",
         "title": "Smoother, with a real status tray",

@@ -5,8 +5,8 @@ from PyQt6.QtCore import Qt, QRectF
 from PyQt6.QtGui import QColor, QFont, QFontDatabase, QPainter, QPixmap
 
 OS_NAME = "CloudOS"
-OS_VERSION = "1.3"          # the LATEST version of this build. Bump it when you ship an update.
-UPDATE_DELAY_TIME = 6       # seconds the update screen takes to install an update
+OS_VERSION = "1.4"          # the LATEST version of this build. Bump it when you ship an update.
+UPDATE_DELAY_TIME = 18       # seconds the update screen takes to install an update
 
 # ---- online updates (core/github_update.py) -------------------------------------------------------------------------
 # CloudOS reads OS_VERSION from core/theme.py in this GitHub repository. When it is newer than the OS_VERSION above, the

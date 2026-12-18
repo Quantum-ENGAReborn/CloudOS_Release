@@ -9,11 +9,19 @@ on a "Welcome to CloudOS V. x" screen.
 """
 
 CHANGELOG = {
+    "1.6": {
+                    "date": "2026-12-18",
+                    "title": "Windows Application",
+                    "notes": [
+                        "Added new Windows applications (In beta)",
+                        "Browser mechanism is now more efficient."
+                    ],
+                },
     "1.5": {
                 "date": "2026-12-18",
-                "title": "Fixed updating status",
+                "title": "Fixed update",
                 "notes": [
-                    "Updates now update the apps aswell.",
+                    "Fixed updates not properly configuring apps",
                 ],
             },
     "1.4": {
@@ -21,7 +29,7 @@ CHANGELOG = {
             "title": "True Update",
             "notes": [
                 "Updates are now performed via our Github!",
-                "Fixed battery indicator",
+                "Battery indicator fills to match the charge and only appears on computers that have a battery.",
             ],
         },
     "1.3": {

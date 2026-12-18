@@ -537,6 +537,8 @@ class Desktop(QWidget):
             w.set_active(w is win)
         self.active_window = win
         win.raise_()
+        if hasattr(win.content, "on_activated"):
+            win.content.on_activated()
         self._stack()
         self.shelf.update()
 
@@ -618,6 +620,8 @@ class Desktop(QWidget):
             return self.launch("files", force_new=True, path=str(p))
         if ext == ".opa":
             return self.run_opa(str(p))
+        if ext == ".exe":
+            return self.launch("winapps", run=str(p))
         if kind in ("audio", "video"):
             return self.launch("player", path=str(p))
         if ext == ".pdf":

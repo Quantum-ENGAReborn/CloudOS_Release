@@ -6,12 +6,12 @@ from PyQt6.QtGui import QColor, QFont, QFontDatabase, QPainter, QPixmap
 
 OS_NAME = "CloudOS"
 OS_VERSION = "1.5"          # the LATEST version of this build. Bump it when you ship an update.
-UPDATE_DELAY_TIME = 6       # seconds the update screen takes to install an update
+UPDATE_DELAY_TIME = 42       # seconds the update screen takes to install an update
 
 # ---- online updates (core/github_update.py) -------------------------------------------------------------------------
 # CloudOS reads OS_VERSION from core/theme.py in this GitHub repository. When it is newer than the OS_VERSION above, the
 # .py files of UPDATE_FOLDERS are downloaded, checked, and swapped in (the old ones are backed up to userdata/backups/).
-GITHUB_REPO = "YOUR-GITHUB-USERNAME/CloudOS"   # <- "owner/repository" that holds your CloudOS source
+GITHUB_REPO = "Quantum-ENGAReborn/CloudOS_Release"   # <- "owner/repository" that holds your CloudOS source
 GITHUB_BRANCH = "main"
 UPDATE_FOLDERS = ("core", "apps")             # folders (relative to main.py) whose .py files get replaced
 

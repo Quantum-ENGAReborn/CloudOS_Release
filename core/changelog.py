@@ -9,6 +9,14 @@ on a "Welcome to CloudOS V. x" screen.
 """
 
 CHANGELOG = {
+    "1.7": {
+                    "date": "2026-12-18",
+                    "title": "Final fix of the day",
+                    "notes": [
+                        "Fixed WinApps (Dont expect all the apps to work though)",
+                        "Better Multitasking",
+                    ],
+                },
     "1.6": {
                     "date": "2026-12-18",
                     "title": "Windows Application",

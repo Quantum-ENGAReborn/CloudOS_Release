@@ -147,7 +147,7 @@ class WinAppHost(QWidget):
         if not os.path.exists(self.path):
             self._say(f"{self.path}\n\nwas not found.")
             return
-        if self.ctx.cfg["winapp_gpu"]:
+        if self.ctx.cfg.data.get("winapp_gpu", True):
             winhost.set_gpu_preference(self.path, True)
         try:
             proc = winhost.launch(self.path, args)

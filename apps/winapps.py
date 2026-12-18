@@ -41,7 +41,7 @@ class WinApps(QWidget):
         head.addWidget(self.b_open)
         v.addLayout(head)
         self.c_gpu = QCheckBox("Use the high-performance GPU for these programs")
-        self.c_gpu.setChecked(bool(self.cfg["winapp_gpu"]))
+        self.c_gpu.setChecked(bool(self.cfg.data.get("winapp_gpu", True)))
         self.c_gpu.toggled.connect(lambda x: self.cfg.set("winapp_gpu", bool(x)))
         v.addWidget(self.c_gpu)
         lab = QLabel("Recent programs  (double-click to open again)")
@@ -68,7 +68,7 @@ class WinApps(QWidget):
 
     def _fill(self):
         self.lst.clear()
-        for a in self.cfg["win_apps"]:
+        for a in self.cfg.data.get("win_apps", []):
             if isinstance(a, dict) and a.get("path"):
                 it = QListWidgetItem(f"{a['name']}      {a['path']}")
                 it.setData(Qt.ItemDataRole.UserRole, a["path"])
@@ -100,7 +100,7 @@ class WinApps(QWidget):
 
     def run(self, path):
         d = self.ctx.desktop
-        recents = [a for a in self.cfg["win_apps"] if isinstance(a, dict) and a.get("path", "").lower() != path.lower()]
+        recents = [a for a in self.cfg.data.get("win_apps", []) if isinstance(a, dict) and a.get("path", "").lower() != path.lower()]
         recents.insert(0, {"name": Path(path).stem, "path": path})
         self.cfg.set("win_apps", recents[:12])
         self._fill()

@@ -23,6 +23,9 @@ DEFAULTS = {
     "ringtone": "Aurora",
     "message_tone": "Chime",
     "ringtone_volume": 80,
+    "win_apps": [],              # [{"name", "path"}] shown in Windows Apps
+    "winapp_gpu": True,          # ask Windows to run those programs on the high-performance GPU
+    "winapp_embed": True,        # show them inside CloudOS windows (otherwise they open in their own window)
     "master_volume": 80,         # 0-100, the taskbar volume
     "muted": False,
     "visible_on_network": True,
@@ -64,7 +67,11 @@ class Config(QObject):
             pass
 
     def __getitem__(self, k):
-        return self.data[k]
+        try:
+            return self.data[k]
+        except KeyError:                       # a setting added by a newer CloudOS: use its default
+            import copy
+            return copy.deepcopy(DEFAULTS[k])
 
     def set(self, key, value):
         self.data[key] = value
